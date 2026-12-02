@@ -21,6 +21,7 @@ const orgLd = {
     addressRegion: SITE.address.region,
     addressCountry: SITE.address.country,
   },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.address.geo.lat, longitude: SITE.address.geo.lng },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

@@ -22,6 +22,13 @@ export const SITE = {
     locality: 'Quito',
     region: 'Pichincha',
     country: 'EC',
+    // Enlace compartido desde Google Maps (usado en "Cómo llegar").
+    mapUrl: 'https://maps.app.goo.gl/ekVXDHmvQypkRB217',
+    // Posición del edificio (deducida de la vista de calle compartida).
+    geo: { lat: -0.179897, lng: -78.479745 },
+    // Vista de calle oficial (Google Maps → Compartir o insertar imagen → Insertar).
+    streetViewEmbed:
+      'https://www.google.com/maps/embed?pb=!4v1796249206771!6m8!1m7!1s-p2fojmv0W09ck94l5KV5w!2m2!1d-0.1798698456833552!2d-78.47987694586797!3f101.49098422050481!4f3.1853317592021!5f0.4000000000000002',
   },
   // Portal de Clientes: mientras no exista backend, /login y /registro quedan
   // ocultos del menú, del pie de página y de los buscadores. Cambiar a true
