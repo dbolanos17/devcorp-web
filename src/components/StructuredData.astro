@@ -2,7 +2,6 @@
 import { SITE } from '../data/site';
 
 // Datos estructurados (JSON-LD) para buscadores.
-// Dirección: solo ciudad/región (no se publica dirección de calle).
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -17,6 +16,7 @@ const orgLd = {
   areaServed: { '@type': 'Country', name: 'Ecuador' },
   address: {
     '@type': 'PostalAddress',
+    streetAddress: `${SITE.address.street}, ${SITE.address.building}`,
     addressLocality: SITE.address.locality,
     addressRegion: SITE.address.region,
     addressCountry: SITE.address.country,

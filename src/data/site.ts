@@ -14,9 +14,15 @@ export const SITE = {
   hours: 'Lunes a viernes · 9:00 – 18:00',
   // Plazo de respuesta prometido en formularios (mismo texto que /contacto/).
   responseTime: 'menos de 24 horas',
-  // Solo ciudad (sin dirección de calle) — usada en datos estructurados (JSON-LD).
-  // Confirmar/ajustar si el domicilio legal cambia.
-  address: { locality: 'Quito', region: 'Pichincha', country: 'EC' },
+  // Dirección de la oficina: se muestra en /contacto/ (texto y mapa) y en los
+  // datos estructurados (JSON-LD) que leen los buscadores.
+  address: {
+    street: 'Av. República de El Salvador N35-196 y Suecia',
+    building: 'Edificio Delta 890, Tercer piso',
+    locality: 'Quito',
+    region: 'Pichincha',
+    country: 'EC',
+  },
   // Portal de Clientes: mientras no exista backend, /login y /registro quedan
   // ocultos del menú, del pie de página y de los buscadores. Cambiar a true
   // cuando el portal esté operativo.

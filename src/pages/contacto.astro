@@ -1,8 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import edificio from '../assets/edificio-delta-890.jpg';
 import PageHero from '../components/PageHero.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import { SITE, PLANS } from '../data/site';
+
+const { street, building, locality } = SITE.address;
+// Mapa de Google sin clave de API: busca por el texto de la dirección.
+const mapQuery = encodeURIComponent(`${street}, ${locality}, Ecuador`);
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&z=17&hl=es&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 ---
 <Base
   title="Contacto — DEVCORP S.A.S. | Agenda tu asesoría gratuita"
@@ -18,7 +26,8 @@ import { SITE, PLANS } from '../data/site';
     <div class="contact-grid">
       <div>
         <div class="contact-info-card">
-          <div class="contact-row"><div class="contact-icon" aria-hidden="true">📍</div><div><h5>Cobertura</h5><span>{SITE.coverage}</span></div></div>
+          <div class="contact-row"><div class="contact-icon" aria-hidden="true">📍</div><div><h5>Dirección</h5><span>{street}<br />{building}<br />{locality}, Ecuador</span></div></div>
+          <div class="contact-row"><div class="contact-icon" aria-hidden="true">🌐</div><div><h5>Cobertura</h5><span>{SITE.coverage}</span></div></div>
           <div class="contact-row"><div class="contact-icon" aria-hidden="true">📞</div><div><h5>Teléfono / WhatsApp</h5><a href={SITE.phoneHref}>{SITE.phone}</a></div></div>
           <div class="contact-row"><div class="contact-icon" aria-hidden="true">✉️</div><div><h5>Correo electrónico</h5><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></div>
           <div class="contact-row"><div class="contact-icon" aria-hidden="true">🕒</div><div><h5>Horario de atención</h5><span>{SITE.hours}</span></div></div>
@@ -60,6 +69,24 @@ import { SITE, PLANS } from '../data/site';
         </form>
       </div>
     </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-header center">
+      <span class="tag">Nuestra oficina</span>
+      <h2 class="section-title">Dónde <span class="hi">encontrarnos</span></h2>
+      <p class="section-sub">{street}, {building}. {locality}, Ecuador.</p>
+    </div>
+    <div class="location-grid">
+      <figure class="location-photo">
+        <Image src={edificio} alt="Fachada del Edificio Delta 890, donde está la oficina de DEVCORP en Quito" widths={[460, 700, 920, 1200]} sizes="(max-width: 840px) 100vw, 460px" format="webp" quality={84} loading="lazy" />
+        <figcaption>Edificio Delta 890</figcaption>
+      </figure>
+      <div class="location-map">
+        <iframe src={mapEmbed} title={`Mapa con la ubicación de DEVCORP: ${street}, ${locality}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="plans-compare-link"><a href={mapLink} target="_blank" rel="noopener">Cómo llegar: abrir en Google Maps →</a></div>
   </div>
 
   <script>
