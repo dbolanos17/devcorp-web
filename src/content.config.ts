@@ -8,6 +8,8 @@ const blog = defineCollection({
     description: z.string(),
     category: z.enum(['Financiero', 'Tributario', 'Laboral', 'Contable', 'Trámites']),
     date: z.coerce.date(),
+    // Firma del artículo. Si falta, se firma como la empresa.
+    author: z.string().default('DEVCORP S.A.S.'),
     icon: z.string().default('📰'),
     // Imagen de portada (ruta pública, p. ej. /images/blog/mi-articulo.jpg). Si falta, se usa el ícono.
     image: z.string().optional(),

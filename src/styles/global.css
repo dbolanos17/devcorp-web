@@ -325,6 +325,13 @@ nav {
 .post-body ul { list-style:disc; }
 .post-body ol { list-style:decimal; }
 .post-body strong { color:var(--text); }
+.post-body p, .post-body li { text-align:justify;hyphens:auto; }
+.post-body table { width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.9rem;color:var(--gray); }
+.post-body th, .post-body td { padding:10px 12px;border-bottom:1px solid var(--gray-light);line-height:1.5; }
+.post-body th:not([align]) { text-align:left; }
+.post-body th { background:var(--purple);color:var(--white); }
+.post-body blockquote { border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin:0 0 18px; }
+.post-body blockquote p { margin:0; }
 
 /* ─── CONTACT ─── */
 .contact-grid { display:grid;grid-template-columns:1fr 1.1fr;gap:60px; }

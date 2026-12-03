@@ -27,7 +27,7 @@ const fecha = post.data.date.toLocaleDateString('es-EC', {
 <Base title={pageTitle} description={post.data.description}>
   <PageHero
     title={post.data.title}
-    sub={`Por DEVCORP S.A.S. · ${fecha} · ${post.data.category}`}
+    sub={`Por ${post.data.author} · ${fecha} · ${post.data.category}`}
     crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: 'Artículo' }]}
   />
   <div class="section">
