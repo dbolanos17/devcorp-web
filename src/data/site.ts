@@ -482,7 +482,7 @@ export const FAQS = [
   },
   {
     q: '¿El onboarding tiene costo?',
-    a: 'Con contrato mínimo de seis meses, el onboarding estándar no tiene costo. En modalidad sin permanencia corresponde aproximadamente al 50% de una mensualidad. Regularizaciones y reconstrucciones se cotizan aparte.',
+    a: 'Con contrato mínimo de tres meses, el onboarding estándar no tiene costo. En modalidad sin permanencia corresponde aproximadamente al 50% de una mensualidad. Regularizaciones y reconstrucciones se cotizan aparte.',
   },
   {
     q: '¿Qué diferencia existe entre CFO Advisory y CFO Integral?',
